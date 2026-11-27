@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wentworth Military Collection — 125 years of service, told in person</title>
+<meta name="description" content="Explore over 125 years of Australian military history at the Wentworth Military Collection in Dareton NSW. Self-guided audio tours, immersive exhibits and a collection spanning every major conflict.">
+<meta property="og:title" content="Wentworth Military Collection">
+<meta property="og:description" content="125 years of service. One unforgettable visit. Explore the collection, take the Marching Matilda audio tour, and plan your visit in Dareton NSW.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#191710">
+<link rel="icon" href="assets/wmc-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#191710; --ink-soft:#26231a; --cream:#f7f3e9; --paper:#efe7d6;
+  --brass:#b4883d; --brass-light:#d9b477; --poppy:#9e3027; --stone:#817b6c;
+  --line:rgba(25,23,16,.14); --line-light:rgba(247,243,233,.18);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --wrap:1220px; --pad:clamp(20px,5vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--brass)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:100}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:0 0 18px}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(3rem,6.6vw,5.6rem)}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
+h3{font-size:clamp(1.25rem,2vw,1.6rem)}
+p{margin:0 0 1.1em}
+.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;color:#4a4538}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--brass);border-color:var(--brass);color:var(--ink);transform:translateY(-2px)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--cream)}
+.btn--light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn--light:hover{background:var(--brass-light);border-color:var(--brass-light)}
+.btn--small{min-height:40px;padding:0 16px;font-size:.75rem}
+
+/* utility + header */
+.utility{background:var(--ink);color:var(--cream);font-size:.78rem;letter-spacing:.03em}
+.utility .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.utility a{color:var(--cream)}
+.utility .donate{color:var(--brass-light);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.site-header{position:sticky;top:0;z-index:40;background:rgba(247,243,233,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:52px;height:52px;object-fit:contain;mix-blend-mode:multiply}
+.brand span{font-family:var(--serif);font-size:1.05rem;font-weight:700;line-height:1.1;max-width:170px}
+.nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-size:.82rem;font-weight:600}
+.nav a{white-space:nowrap}
+.nav__cta{padding:10px 16px;background:var(--poppy);color:#fff;min-height:44px;display:inline-flex;align-items:center}
+.nav__cta:hover{background:var(--ink);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--ink);min-width:46px;min-height:44px;font-size:1.1rem;cursor:pointer}
+@media(max-width:600px){.utility__org{display:none}}
+@media(max-width:980px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:12px var(--pad) 24px;box-shadow:0 18px 30px rgba(0,0,0,.1)}
+  .nav.is-open{display:flex}
+  .nav a{width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
+  .nav__cta{width:auto;margin-top:16px;border:0}
+}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:min(720px,88vh);background:var(--ink);color:var(--cream)}
+.hero__copy{padding:clamp(48px,7vw,104px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero__copy::after{content:"";position:absolute;left:var(--pad);bottom:36px;width:64px;height:2px;background:var(--brass)}
+.hero h1{max-width:12ch;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--brass-light)}
+.hero .lead{color:#cfc8b7;max-width:46ch;margin-bottom:34px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero__meta{display:flex;gap:28px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line-light);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#a9a28f}
+.hero__meta b{color:var(--cream);font-weight:600}
+.hero__media{position:relative;min-height:380px;overflow:hidden;background:#2d2a20}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.18) contrast(1.05)}
+.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,23,16,.55),transparent 45%),linear-gradient(0deg,rgba(25,23,16,.85),transparent 55%)}
+.hero__caption{position:absolute;z-index:2;left:24px;bottom:22px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#e8e0cc;max-width:26ch;line-height:1.5}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero__media{min-height:300px;order:-1}.hero__copy::after{display:none}}
+
+/* relocation notice */
+.notice{background:var(--poppy);color:#fff}
+.notice .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px;flex-wrap:wrap}
+.notice__text{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.notice strong{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem}
+.notice span{font-size:.95rem}
+.notice a{color:#ffe9c9;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:.85rem}
+
+/* section base */
+section{padding-block:clamp(64px,9vw,124px)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.section-head p{color:#514b3e;margin-bottom:0}
+@media(max-width:760px){.section-head{grid-template-columns:1fr;gap:18px}}
+
+/* welcome */
+.welcome-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,88px);align-items:center}
+.welcome-grid .image-stack{position:relative}
+.welcome-grid .image-stack img:first-child{width:82%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.welcome-grid .image-stack img:last-child{position:absolute;right:0;bottom:-24px;width:46%;aspect-ratio:1;object-fit:cover;border:8px solid var(--cream)}
+.welcome-copy p{max-width:56ch;color:#4a4538}
+.welcome-copy .quote{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.28;color:var(--ink);margin:32px 0;padding-left:22px;border-left:2px solid var(--brass)}
+@media(max-width:760px){.welcome-grid{grid-template-columns:1fr}.welcome-grid .image-stack{max-width:420px;margin-inline:auto}}
+
+/* experience (dark) */
+.experience{background:var(--ink);color:var(--cream)}
+.experience .eyebrow{color:var(--brass-light)}
+.experience .section-head p{color:#c3bcab}
+.experience-grid{display:grid;grid-template-columns:1fr .85fr;gap:clamp(32px,6vw,90px);align-items:start}
+.player{background:var(--ink-soft);border:1px solid var(--line-light);padding:clamp(22px,3vw,34px)}
+.player__label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-light);margin-bottom:16px}
+.player audio{width:100%;height:46px}
+.player__note{font-size:.8rem;color:#9e9785;margin:14px 0 0}
+.tour-list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:0}
+.tour-list li{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line-light)}
+.tour-list b{font-family:var(--serif);font-size:1.5rem;color:var(--brass-light);font-weight:600}
+.tour-list strong{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-light);margin-bottom:4px}
+.tour-list span{color:#c3bcab;font-size:.94rem}
+.claim{font-family:var(--serif);font-size:clamp(1.3rem,2.3vw,1.9rem);line-height:1.35;margin:36px 0 0;max-width:30ch}
+.claim em{color:var(--brass-light);font-style:italic}
+.experience__art{position:relative}
+.experience__art img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.35)}
+.experience__art figcaption{font-size:.75rem;color:#9e9785;margin-top:12px;letter-spacing:.04em}
+@media(max-width:820px){.experience-grid{grid-template-columns:1fr}.experience__art{max-width:420px}}
+
+/* collection */
+.collection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,5vw,72px)}
+.collection-card{border-top:2px solid var(--ink);padding-top:22px}
+.collection-card img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:22px}
+.collection-card p{color:#514b3e}
+@media(max-width:700px){.collection-grid{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{background:var(--paper)}
+.gallery-grid{columns:4;column-gap:14px}
+.gallery-grid figure{margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;background:#ddd4bf;cursor:pointer}
+.gallery-grid img{width:100%;transition:transform .5s ease}
+.gallery-grid figure:hover img{transform:scale(1.05)}
+.gallery-grid figcaption{position:absolute;inset:auto 0 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(25,23,16,.75));color:#fff;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity .25s}
+.gallery-grid figure:hover figcaption{opacity:1}
+@media(max-width:900px){.gallery-grid{columns:3}}
+@media(max-width:600px){.gallery-grid{columns:2;column-gap:8px}.gallery-grid figure{margin-bottom:8px}}
+
+/* community */
+.community{background:var(--poppy);color:#fff}
+.community .eyebrow{color:#ffd9b8}
+.community-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,80px);align-items:center}
+.community h2{max-width:18ch}
+.community p{color:#fae4dc;max-width:52ch}
+.community img{width:100%;max-width:260px;margin-inline:auto;mix-blend-mode:screen}
+.community__badges{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.community__badges span{border:1px solid rgba(255,255,255,.45);padding:7px 13px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){.community-grid{grid-template-columns:1fr}.community__art{order:-1}}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,84px)}
+.visit-card{border:1px solid var(--line);padding:clamp(24px,3vw,38px);background:#fffdf7}
+.visit-card h3{margin-bottom:20px}
+.price-table{width:100%;border-collapse:collapse;font-size:.94rem}
+.price-table td{padding:11px 0;border-bottom:1px solid var(--line)}
+.price-table td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-table tr:last-child td{border-bottom:0}
+.price-note{font-size:.78rem;color:var(--stone);margin:16px 0 0}
+.visit-details{display:grid;gap:26px}
+.detail{border-bottom:1px solid var(--line);padding-bottom:20px}
+.detail dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:7px}
+.detail dd{margin:0;font-size:1.02rem}
+.detail dd a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.visit-grid{grid-template-columns:1fr}}
+
+/* partners + footer */
+.partners{border-top:1px solid var(--line);padding-block:clamp(44px,6vw,72px)}
+.partners p{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:22px}
+.partner-row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;opacity:.72}
+.partner-row img{max-width:150px;max-height:48px;object-fit:contain;mix-blend-mode:multiply}
+.site-footer{background:var(--ink);color:#cdc6b5;padding-block:clamp(56px,7vw,88px) 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(28px,5vw,70px)}
+.site-footer h3{color:var(--cream);font-size:1.05rem;margin-bottom:18px;font-family:var(--sans);font-weight:700;letter-spacing:.02em}
+.site-footer p{font-size:.9rem;max-width:44ch}
+.footer-nav{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:.88rem}
+.footer-bottom{border-top:1px solid var(--line-light);margin-top:52px;padding-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.76rem;color:#8e8877}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr}}
+
+/* lightbox + reveal */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(12,11,8,.94);display:none;align-items:center;justify-content:center;padding:5vh 5vw;cursor:zoom-out}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;object-fit:contain}
+.lightbox button{position:absolute;top:20px;right:24px;background:none;border:1px solid #fff;color:#fff;width:44px;height:44px;cursor:pointer;font-size:1.3rem}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="utility">
+  <div class="wrap">
+    <span><a href="tel:0434549401">Call 0434 549 401</a><span class="utility__org"> &nbsp;·&nbsp; Wentworth Military Collection Inc.</span></span>
+    <a class="donate" href="#donate">Donate ↗</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Wentworth Military Collection, home">
+      <img src="assets/wmc-logo.jpg" alt="Wentworth Military Museum logo">
+      <span>Wentworth Military<br>Collection</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">☰ <span class="sr-only" style="position:absolute;left:-9999px">Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#experience">The Experience</a>
+      <a href="#collection">The Collection</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#community">Community</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+      <a class="nav__cta" href="#book">Book a tour</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero__copy">
+      <p class="eyebrow">Wentworth · New South Wales</p>
+      <h1>Where history stands <em>beside you.</em></h1>
+      <p class="lead">Over 125 years of Australian military service — told through the objects, the places and the people who lived it. An immersive, self-guided experience at our new home in Dareton.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="#book">Book your tour <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#experience" style="color:var(--cream);border-color:rgba(247,243,233,.5)">Discover the experience</a>
+      </div>
+      <div class="hero__meta">
+        <span><b>70 min</b> adult tour</span>
+        <span><b>30 min</b> junior tour</span>
+        <span><b>125+</b> years of history</span>
+      </div>
+    </div>
+    <div class="hero__media">
+      <img src="assets/aircraft-hero.jpg" alt="A historic military aircraft on display at the collection">
+      <p class="hero__caption">From Gallipoli to Gulf War — a collection spanning every major conflict Australia has been involved in.</p>
+    </div>
+  </section>
+
+  <div class="notice" role="note">
+    <div class="wrap">
+      <div class="notice__text">
+        <strong>New location</strong>
+        <span>1845 Silver City Highway, Dareton NSW 2717</span>
+      </div>
+      <a href="#visit">Plan your visit →</a>
+    </div>
+  </div>
+
+  <section id="welcome" class="reveal">
+    <div class="wrap welcome-grid">
+      <div class="image-stack">
+        <img src="assets/exhibit-uniform.jpg" alt="A historic military uniform on display" loading="lazy">
+        <img src="assets/aerodrome.jpg" alt="Historic aerodrome photograph" loading="lazy">
+      </div>
+      <div class="welcome-copy">
+        <p class="eyebrow">Welcome</p>
+        <h2>A collection with a story in every object.</h2>
+        <p>Located at the Historic Port of Wentworth, the Wentworth Military Collection is a must-see for the avid military history buff, servicemen and women past and present, or anyone with a connection to the Australian armed forces.</p>
+        <p>Our displays bring together local finds — ordnance from the Wentworth Range, Kitty Hawk wreckage from crash sites around the district, and items donated by local returned servicemen and their families — alongside internationally significant exhibits.</p>
+        <p class="quote">“A better understanding of the world's military history through featured international exhibits.”</p>
+        <a class="btn btn--ghost" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="experience reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The Marching Matilda Experience</p>
+          <h2>A museum that <em>tells you its stories.</em></h2>
+        </div>
+        <p>The Wentworth Military Collection now boasts one of the most advanced self-guided audio tours in the world. Automatic trigger points explain the conflict histories; exhibit scanning points tell the stories of the individual items on display.</p>
+      </div>
+      <div class="experience-grid">
+        <div>
+          <div class="player">
+            <p class="player__label">Listen to an introduction</p>
+            <audio controls preload="none">
+              <source src="assets/marching-matilda-tour.mp3" type="audio/mpeg">
+              Your browser does not support audio playback.
+            </audio>
+            <p class="player__note">The Marching Matilda Experience — sample audio from the self-guided tour.</p>
+          </div>
+          <ul class="tour-list">
+            <li><b>70</b><div><strong>Adult tour · minutes</strong><span>A deep dive through more than 125 years of our nation's proud military service.</span></div></li>
+            <li><b>30</b><div><strong>Junior tour · minutes</strong><span>A shorter, easy-to-use journey designed for younger visitors and families.</span></div></li>
+            <li><b>01</b><div><strong>Built for every age</strong><span>Ideal for individuals, and small or medium group visits. Immersive, intuitive and accessible.</span></div></li>
+          </ul>
+          <p class="claim">The first installation of its type in Australia — <em>the next generation</em> up from the system used in the Louvre in Paris.</p>
+          <p style="margin-top:32px"><a class="btn btn--light" href="#book">Book your tour <span aria-hidden="true">→</span></a></p>
+        </div>
+        <figure class="experience__art">
+          <img src="assets/exhibit-soldier.jpg" alt="A soldier exhibit at the Wentworth Military Collection" loading="lazy">
+          <figcaption>Immersive displays bring the history of the collection to life.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2>Local stories. World history.</h2>
+        </div>
+        <p>From the sand hills of Wentworth to the battlefields of five continents, the collection connects our local story to the wider world.</p>
+      </div>
+      <div class="collection-grid">
+        <article class="collection-card">
+          <img src="assets/museum-visit.jpg" alt="Visitors exploring the museum exhibits" loading="lazy">
+          <p class="eyebrow">On our doorstep</p>
+          <h3>Our local military history</h3>
+          <p>During the Second World War, Wentworth and the surrounding Shire hosted practice bombing ranges used by the RAAF's No. 2 Operational Training Base at Mildura Airport — including Perry Sand Hills, the Mock Battleship, Lake Victoria, Lake Gol Gol and White Cliffs State Forest.</p>
+          <p>Fifty-two pilots and ground crew were killed during training in the region. Crash sites are marked by memorial plaque stones at each site. On display you'll find ordnance from the Wentworth Range, Kitty Hawk wreckage and items donated by local families.</p>
+        </article>
+        <article class="collection-card">
+          <img src="assets/supporters-group.jpg" alt="Group portrait at the Wentworth Military Collection" loading="lazy">
+          <p class="eyebrow">Across the world</p>
+          <h3>A global collection</h3>
+          <p>The collection takes pride in displaying items from every major conflict Australia has been involved in — Gallipoli, Kokoda, Guadalcanal, D-Day, Kapyong, Long Tan, Fire Support Base Coral, Desert Shield, INTERFET, Desert Storm and Operation Catalyst.</p>
+          <p>Alongside the Victorian Mounted Rifles, AATTV, SAS, the Russian KGB, Hitler's SS, the Viet Cong and Polish survivors of Auschwitz — an ever-growing representation of corps, squadrons and flotillas from Australian and international forces.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Inside the collection</p>
+          <h2>A look around the museum.</h2>
+        </div>
+        <p>Exhibits, aircraft, memorials and moments from the collection. Select an image to view it larger.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <figure><img src="assets/gallery-01.jpg" alt="Museum exhibit" loading="lazy"><figcaption>Inside the collection</figcaption></figure>
+        <figure><img src="assets/gallery-02.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-03.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-04.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-05.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-06.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-07.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-08.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-09.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-10.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-11.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+        <figure><img src="assets/gallery-12.jpg" alt="Museum exhibit" loading="lazy"><figcaption>On display</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" class="community reveal">
+    <div class="wrap community-grid">
+      <div>
+        <p class="eyebrow">Community Wall of Memory</p>
+        <h2>Leave a poppy. Leave a mark.</h2>
+        <p>While visiting, purchase a poppy from reception for $3. Write your name or dedication on it and place it on the Wentworth Community Wall of Memory to mark the centenary of the First World War.</p>
+        <p>Our aim is to display the completed mural as a growing tribute from the inscribed poppies of locals and visitors — creating a vibrant message of peace and resolution.</p>
+        <p>Profits from every poppy sold support Soldier On.</p>
+        <div class="community__badges"><span>$3 poppies</span><span>Supporting Soldier On</span><span>All welcome</span></div>
+      </div>
+      <div class="community__art">
+        <img src="assets/poppy-banner-wide.jpg" alt="Poppy banner for the Community Wall of Memory" loading="lazy">
+        <img src="assets/soldier-on-logo.png" alt="Soldier On logo" loading="lazy" style="margin-top:26px;max-width:180px">
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Plan your visit</p>
+          <h2>Come and see it for yourself.</h2>
+        </div>
+        <p>Admission prices and the details you need to find us at our new location in Dareton.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card" id="book">
+          <p class="eyebrow">Admission</p>
+          <h3>Military Museum</h3>
+          <table class="price-table">
+            <tbody>
+              <tr><td>Adults</td><td>$10.00</td></tr>
+              <tr><td>Concession</td><td>$8.00</td></tr>
+              <tr><td>Children under 16</td><td>$5.00</td></tr>
+              <tr><td>Family (2 adults + up to 3 children)</td><td>$25.00</td></tr>
+            </tbody>
+          </table>
+          <p class="price-note">Children under 5 enter free. For operating times, please visit discoverwentworth.com.au or visitmildura.com.au.</p>
+          <p style="margin-top:24px"><a class="btn" href="tel:0434549401">Book by phone · 0434 549 401</a></p>
+        </div>
+        <div class="visit-details" id="contact">
+          <dl class="detail"><dt>New location</dt><dd>1845 Silver City Highway<br>Dareton NSW 2717</dd></dl>
+          <dl class="detail"><dt>Mobile</dt><dd><a href="tel:0434549401">0434 549 401</a></dd></dl>
+          <dl class="detail"><dt>Wentworth visitor information</dt><dd><a href="tel:0350275080">(03) 5027 5080</a> · <a href="https://www.discoverwentworth.com.au" target="_blank" rel="noopener">discoverwentworth.com.au ↗</a></dd></dl>
+          <dl class="detail"><dt>Mildura visitor information</dt><dd><a href="tel:0350188380">(03) 5018 8380</a> · <a href="https://www.visitmildura.com.au" target="_blank" rel="noopener">visitmildura.com.au ↗</a></dd></dl>
+          <dl class="detail"><dt>Operating times</dt><dd>Please check with the visitor information centres above before travelling.</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners reveal">
+    <div class="wrap">
+      <p>Proud partners and supporters</p>
+      <div class="partner-row">
+        <img src="assets/wrti-logo.png" alt="Wentworth Rural Tourism Inc" loading="lazy">
+        <img src="assets/soldier-on-logo.png" alt="Soldier On" loading="lazy">
+        <a href="https://www.tripadvisor.com.au/Attraction_Review-g504275-d13111758-Reviews-Wentworth_Military_Collection-Wentworth_New_South_Wales.html#REVIEWS" target="_blank" rel="noopener" class="btn btn--ghost btn--small">See our reviews on TripAdvisor ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="donate">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Acknowledgement of Country</h3>
+        <p>In the spirit of reconciliation, the Wentworth Military Collection acknowledges the Traditional Custodians of country throughout Australia and their connections to land, sea and community. We pay our respect to their Elders past and present and extend that respect to all Aboriginal and Torres Strait Islander peoples today.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-nav">
+          <li><a href="#welcome">Welcome</a></li>
+          <li><a href="#experience">The Marching Matilda Experience</a></li>
+          <li><a href="#collection">The collection</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#visit">Visit &amp; admission</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <ul class="footer-nav">
+          <li><a href="tel:0434549401">0434 549 401</a></li>
+          <li>1845 Silver City Highway<br>Dareton NSW 2717</li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="#top">Back to top ↑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Wentworth Military Collection Inc.</span>
+      <span>125+ years of service · Wentworth, New South Wales</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" id="lightboxClose" aria-label="Close image">×</button>
+  <img id="lightboxImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded',String(open));
+  });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){nav.classList.remove('is-open');btn.setAttribute('aria-expanded','false');} });
+
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lightboxImg'), lastFocus=null;
+  document.querySelectorAll('#galleryGrid figure').forEach(function(fig){
+    fig.setAttribute('tabindex','0');
+    fig.setAttribute('role','button');
+    fig.setAttribute('aria-label','View image larger');
+    function open(){ lastFocus=document.activeElement; lbImg.src=fig.querySelector('img').src; lbImg.alt=fig.querySelector('img').alt; lb.classList.add('is-open'); document.getElementById('lightboxClose').focus(); }
+    fig.addEventListener('click',open);
+    fig.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} });
+  });
+  function close(){ lb.classList.remove('is-open'); lbImg.src=''; if(lastFocus)lastFocus.focus(); }
+  document.getElementById('lightboxClose').addEventListener('click',close);
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('is-open')) close(); });
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);} });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('is-visible');});
+  }
+})();
+</script>
+</body>
+</html>
